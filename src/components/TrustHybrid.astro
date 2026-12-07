@@ -12,24 +12,34 @@ const { site } = Astro.props;
 const consultantPhoto = consultantPhotoUrl(site);
 const wa = linkPenawaran(site);
 ---
-<section class="section section--lg trusthybrid" id="trust" aria-labelledby="th-h">
+<section class="section section--lg trusthybrid" id="trust" aria-label="Profil konsultan dan testimoni">
   <div class="container">
-    <div class="th-head" data-reveal>
-      <p class="eyebrow">Apa Kata Pembeli</p>
-      <h2 id="th-h">Dipercaya pembeli di {site.address.region}</h2>
-    </div>
+    {/* Judul DAN raknya sama-sama bergantung pada adanya testimoni. Tanpa
+        penjaga ini, "Dipercaya pembeli di Jawa Tengah" berdiri di atas rak
+        kosong begitu daftarnya habis — dan daftar itu sekarang memang kosong,
+        karena dua testimoni sebelumnya ternyata teks yang sama persis dengan
+        yang tayang di dua domain saudaranya. Bukti serah terima yang asli
+        ada di DeliveryGallery, tepat di bawah bagian ini. */}
+    {site.testimoni.length > 0 && (
+      <>
+        <div class="th-head" data-reveal>
+          <p class="eyebrow">Apa Kata Pembeli</p>
+          <h2 id="th-h">Dipercaya pembeli di {site.address.region}</h2>
+        </div>
 
-    <ol class="th-rail" role="list">
-      {site.testimoni.map((t, i) => (
-        <li class="th-card" data-reveal data-reveal-delay={String((i % 3) + 1)}>
-          <blockquote class="th-quote">{t.teks}</blockquote>
-          <p class="th-by">
-            <span class="th-name">{t.nama}</span>
-            <span class="th-meta tnum">{t.kota} · JAECOO {t.mobil}</span>
-          </p>
-        </li>
-      ))}
-    </ol>
+        <ol class="th-rail" role="list">
+          {site.testimoni.map((t, i) => (
+            <li class="th-card" data-reveal data-reveal-delay={String((i % 3) + 1)}>
+              <blockquote class="th-quote">{t.teks}</blockquote>
+              <p class="th-by">
+                <span class="th-name">{t.nama}</span>
+                <span class="th-meta tnum">{t.kota} · {t.mobil}</span>
+              </p>
+            </li>
+          ))}
+        </ol>
+      </>
+    )}
 
     <!-- Kartu profil konsultan (center) -->
     <aside class="th-profile" data-reveal>

@@ -65,17 +65,23 @@ const jsonLd = [
   ]),
 ];
 
+/* Judul & deskripsi halaman model SENGAJA tidak memakai pola yang sama dengan
+   dua domain saudaranya. Pola lama ("MEREK Model Kota — Powertrain & Harga")
+   dipakai ketiga situs, jadi tujuh model x tiga domain menghasilkan 21 halaman
+   dengan judul kembar. Situs ini menambahkan sudut yang memang miliknya:
+   harga OTR tingkat provinsi dan perbandingan lintas merek. */
 const description =
   `${brand} ${car.namaPendek} di ${kota} — ${ptShort[car.powertrain].toLowerCase()}. ` +
   (harga !== null
-    ? `Harga OTR mulai ${formatRupiahShort(harga)}. `
+    ? `Harga OTR Jawa Tengah mulai ${formatRupiahShort(harga)}. `
     : `${catatanHarga(car)} `) +
-  `Test drive & konsultasi via WhatsApp ${site.salesName}.`;
+  `Bandingkan langsung dengan model OMODA & JAECOO lain di satu showroom ` +
+  `${kota}. Simulasi kredit, tukar tambah & test drive via WhatsApp ${site.salesName}.`;
 
 const seoTitle =
   harga !== null
-    ? `${brand} ${car.namaPendek} ${kota} — ${ptTitle[car.powertrain]} & Harga`
-    : `${brand} ${car.namaPendek} ${kota} — ${ptTitle[car.powertrain]}, Pre-Book`;
+    ? `${brand} ${car.namaPendek} ${kota} — Harga OTR Jawa Tengah & Simulasi Kredit`
+    : `${brand} ${car.namaPendek} ${kota} — Spesifikasi & Pre-Book Jawa Tengah`;
 ---
 <BaseLayout title={car.nama} seoTitle={seoTitle} description={description} jsonLd={jsonLd}>
   <Header slot="header" site={site} />

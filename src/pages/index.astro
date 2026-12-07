@@ -1,6 +1,11 @@
 ---
-/* Beranda Web Harto — Dealer Resmi JAECOO Semarang (umum, jual semua model
-   merata). Tanpa angle hybrid/efisiensi & tanpa kalkulator. Tema terang. */
+/* Beranda Andre — Dealer OMODA JAECOO Semarang.
+   SUDUT KHAS DOMAIN INI: dua merek dalam satu showroom. Harto sudah memegang
+   "dealer jaecoo semarang" lengkap dengan domain exact-match-nya, dan Fitri
+   memegang sisi promo; tiga situs yang membidik kata kunci yang sama hanya
+   membuat mesin pencari memilih satu dan menenggelamkan dua lainnya. Halaman
+   ini karena itu dibangun di sekitar "omoda jaecoo" — nama grup dealernya
+   yang sebenarnya, dan satu-satunya sudut yang belum dipegang domain lain. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
@@ -15,7 +20,7 @@ import Icon from '../components/Icon.astro';
 import Button from '../components/Button.astro';
 import { site } from '../lib/site';
 import { getLineup, sedangPreOrder } from '../lib/cars';
-import { organizationSchema, webSiteSchema, faqPageSchema } from '../lib/schema';
+import { organizationSchema, webSiteSchema, faqPageSchema, breadcrumbSchema } from '../lib/schema';
 
 /* Model pre-book dikeluarkan dari daftar: ia sudah punya segmennya sendiri
    di atas. Membiarkannya di daftar berarti model yang sama muncul dua kali,
@@ -25,23 +30,35 @@ const kota = site.address.locality;
 
 const siteUrl = Astro.site ?? new URL('https://jaecoo-semarang.example');
 
-/* FAQ beranda (umum, lokal) — juga FAQPage JSON-LD. */
+/* FAQ beranda — juga FAQPage JSON-LD.
+   SENGAJA BERBEDA dari dua domain saudaranya. FAQ sebelumnya identik kata per
+   kata di tiga situs, jadi blok teks yang sama terbit tiga kali untuk satu
+   bisnis. Pertanyaan di bawah ini khas halaman ini: dua merek dalam satu
+   showroom, yang justru alasan orang mencari "omoda jaecoo". */
 const homeFaq = [
   {
-    q: 'Model JAECOO apa saja yang tersedia di Semarang?',
-    a: 'Tersedia lineup lengkap: J5, J7 SHS, J8 ARDIS, dan J8 SHS ARDIS. Lihat harga OTR dan spesifikasi tiap model di halaman ini.',
+    q: 'Apakah OMODA dan JAECOO dijual di showroom yang sama di Semarang?',
+    a: `Ya. OMODA dan JAECOO berada di satu showroom di ${site.address.street}, ${kota}. Jadi OMODA 04 EV dan JAECOO J5 sampai J8 ARDIS bisa dilihat, dibandingkan, dan dites dalam satu kali kunjungan — tidak perlu ke dua tempat.`,
   },
   {
-    q: `Apakah melayani pembelian JAECOO di luar Kota ${kota}?`,
-    a: `Ya. Kami melayani ${kota}, Ungaran, Salatiga, Kendal, Demak, hingga Solo (Surakarta) dan area Jawa Tengah lainnya — termasuk test drive dan serah terima lintas kota.`,
+    q: 'Apa bedanya OMODA 04 dengan JAECOO J5?',
+    a: 'Keduanya SUV kompak, tetapi berbeda karakter: OMODA 04 berangkat dari desain dan tampilan yang lebih berani, sementara JAECOO J5 menonjolkan garis boxy dan kesan utilitarian. Perbandingan spesifikasi dan harga keduanya ada di halaman masing-masing di situs ini.',
   },
   {
-    q: 'Apakah bisa dibeli secara kredit?',
-    a: `Bisa. Buka halaman tiap model untuk simulasi cicilan sesuai DP dan tenor, lalu kirim hasilnya ke WhatsApp ${site.salesName} untuk diproses.`,
+    q: 'Model OMODA dan JAECOO apa saja yang tersedia?',
+    a: 'Dari OMODA: 04 EV. Dari JAECOO: J5, J7 SHS, J7 SHS-P SIVP, J7 SHS-P ARDIS Black Edition, J8 ARDIS, dan J8 SHS ARDIS. Harga OTR dan spesifikasi tiap model terbuka di halaman modelnya.',
   },
   {
-    q: 'Bagaimana cara mengatur test drive?',
-    a: `Isi formulir test drive di halaman ini. Jadwal akan diatur di ${kota} dan sekitarnya sesuai waktu Anda.`,
+    q: `Apakah melayani pembelian di luar Kota ${kota}?`,
+    a: `Ya. Pengurusan, test drive, dan serah terima unit dilayani untuk ${kota}, Ungaran, Salatiga, Kendal, Demak, sampai Solo (Surakarta) dan kota lain di Jawa Tengah.`,
+  },
+  {
+    q: 'Bisa kredit dan tukar tambah?',
+    a: `Bisa keduanya. Simulasi cicilan per DP dan tenor ada di halaman tiap model; hasilnya bisa dikirim langsung ke WhatsApp ${site.salesName}. Untuk tukar tambah, penaksiran unit lama dibantu di tempat.`,
+  },
+  {
+    q: 'Siapa yang akan menangani pembelian saya?',
+    a: `${site.salesName}, ${site.salesTitle} di ${site.dealerName} — satu orang dari konsultasi awal, pemilihan model, kredit, sampai serah terima unit. Foto-foto serah terima unit sebelumnya ada di halaman ini.`,
   },
 ];
 
@@ -49,15 +66,25 @@ const homeSchemas = [
   organizationSchema(site, siteUrl.href),
   webSiteSchema(site, siteUrl.href),
   faqPageSchema(homeFaq),
+  /* Breadcrumb di beranda: fungsinya sudah ada di schema.ts tapi tidak pernah
+     dipakai di sini, padahal inilah yang membuat baris remah muncul di hasil
+     pencarian menggantikan URL mentah. */
+  breadcrumbSchema([
+    { name: `Dealer OMODA JAECOO ${kota}`, url: siteUrl.href },
+    { name: 'Lineup & Harga OTR', url: new URL('/#lineup', siteUrl).href },
+  ]),
 ];
 
+/* Deskripsi khas domain ini: dua merek berdampingan. Versi sebelumnya sama
+   persis dengan Harto dan Fitri. */
 const homeDescription =
-  `Dealer resmi JAECOO Semarang: J5, J7 SHS, J8 ARDIS & J8 SHS ARDIS. ` +
-  `Harga OTR terbaik, simulasi kredit & test drive. Melayani Semarang, Solo & Jawa Tengah.`;
+  `Dealer OMODA JAECOO ${kota}: OMODA 04 EV dan JAECOO J5, J7 SHS, J8 ARDIS, ` +
+  `J8 SHS ARDIS di satu showroom Madukoro. Harga OTR Jawa Tengah, simulasi ` +
+  `kredit, tukar tambah & test drive — dibantu ${site.salesName} langsung.`;
 ---
 <BaseLayout
   title="Beranda"
-  seoTitle="Dealer Resmi JAECOO Semarang — Harga OTR, Kredit & Test Drive"
+  seoTitle="Dealer OMODA JAECOO Semarang — OMODA 04 EV & JAECOO J5-J8 | Harga OTR Jawa Tengah"
   description={homeDescription}
   jsonLd={homeSchemas}
 
@@ -79,13 +106,16 @@ const homeDescription =
     <div class="container container--narrow">
       <div class="sec-head" data-reveal>
         <p class="eyebrow">Area Layanan</p>
-        <h2 id="area-h">Melayani Semarang &amp; sekitarnya</h2>
+        <h2 id="area-h">OMODA &amp; JAECOO untuk Jawa Tengah</h2>
       </div>
       <p class="area-copy" data-reveal>
-        {site.dealerName} melayani pembelian dan test drive JAECOO untuk {kota} Kota,
-        Ungaran, Salatiga, Kendal, Demak, hingga Solo (Surakarta) dan kota-kota lain di Jawa Tengah.
+        {site.dealerName} melayani pembelian, tukar tambah, dan test drive <strong>OMODA</strong> dan
+        <strong>JAECOO</strong> untuk {kota} Kota, Ungaran, Salatiga, Kendal, Demak, hingga
+        Solo (Surakarta) dan kota-kota lain di Jawa Tengah. Dua merek itu berada di satu
+        showroom Madukoro, jadi OMODA 04 EV dan JAECOO J5 sampai J8 ARDIS bisa
+        dibandingkan dalam sekali kunjungan.
         Lihat <a href="/#lineup">lineup lengkap dan harga OTR</a> tiap model — konsultasi, kredit,
-        dan test drive lintas kota dibantu {site.salesName} via WhatsApp.
+        dan serah terima lintas kota dibantu {site.salesName} via WhatsApp.
       </p>
     </div>
   </section>
@@ -101,7 +131,7 @@ const homeDescription =
         <div class="loc-map">
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.401692232946!2d110.39161139999999!3d-6.9618508!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e70f500523d9d1d%3A0x58749a72235a7df7!2sJAECOO%20SEMARANG!5e0!3m2!1sid!2sid!4v1782531766997!5m2!1sid!2sid"
-            title="Lokasi dealer JAECOO Semarang di Google Maps"
+            title="Lokasi dealer OMODA JAECOO Semarang di Google Maps"
             loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
@@ -141,7 +171,7 @@ const homeDescription =
     <div class="container container--narrow">
       <div class="sec-head" data-reveal>
         <p class="eyebrow">Pertanyaan Umum</p>
-        <h2 id="faq-h">Seputar pembelian JAECOO di {kota}</h2>
+        <h2 id="faq-h">Seputar pembelian OMODA &amp; JAECOO di {kota}</h2>
       </div>
       <div class="faq" data-reveal>
         {homeFaq.map((f) => (

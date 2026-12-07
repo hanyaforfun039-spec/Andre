@@ -22,10 +22,14 @@ const manfaat = [
 ];
 
 const bulanTahun = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' }).format(new Date());
-const seoTitle = `Promo JAECOO ${site.address.locality} — Harga Terbaik & Kredit`;
+/* Judul lama identik di tiga domain. Fitri memegang "promo jaecoo semarang"
+   lewat domainnya sendiri (promojaecoosemarang.com); halaman ini karena itu
+   membidik penawaran dua merek, bukan kata "promo" telanjang. */
+const seoTitle = `Penawaran OMODA & JAECOO ${site.address.locality} ${bulanTahun} — Harga OTR & Kredit`;
 const description =
-  `Promo JAECOO di ${site.address.locality} ${bulanTahun}: ${promo.aktif ? promo.headline + '. ' : ''}` +
-  `Harga OTR terbaik, bonus, simulasi kredit & test drive. Konsultasi via WhatsApp ${site.salesName}.`;
+  `Penawaran OMODA dan JAECOO di ${site.address.locality} ${bulanTahun}: ${promo.aktif ? promo.headline + '. ' : ''}` +
+  `Harga OTR Jawa Tengah, bonus aksesori, simulasi kredit & tukar tambah. ` +
+  `Konsultasi via WhatsApp ${site.salesName}.`;
 ---
 <BaseLayout title="Promo & Penawaran" seoTitle={seoTitle} description={description}>
   <Header slot="header" site={site} />

@@ -21,8 +21,13 @@ const pesan: Record<string, string> = {
   'j8-shs-ardis': 'Ultimate Performance PHEV Technology',
 };
 ---
-<section class="hcar section--dark" data-surface="dark" data-hcar aria-roledescription="carousel" aria-label="Model JAECOO">
-  <h1 class="visually-hidden">Dealer Resmi JAECOO {site.address.locality} — pilih model Anda</h1>
+<section class="hcar section--dark" data-surface="dark" data-hcar aria-roledescription="carousel" aria-label="Model OMODA & JAECOO">
+  {/* h1 diambil dari site.heroHeadline, TIDAK lagi ditulis mati di sini.
+      Versi mati sebelumnya ("Dealer Resmi JAECOO <kota> — pilih model Anda")
+      membuat h1 ketiga domain identik — dan h1 adalah elemen yang paling
+      menentukan sebuah halaman dianggap tentang apa. Sekarang tiap folder
+      klien menentukannya sendiri lewat site.json. */}
+  <h1 class="visually-hidden">{site.heroHeadline ?? `${site.dealerName} ${site.address.locality} — pilih model Anda`}</h1>
 
   <div class="hcar-track" data-hcar-track>
     {cars.map((car, i) => (

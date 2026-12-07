@@ -62,6 +62,35 @@ async function get(url, key, path) {
   return res.json();
 }
 
+/* ---- FIELD YANG DIPEGANG REPO, BUKAN SUPABASE ----------------------------
+   Baris `dealer` di Supabase hanya ada SATU (id=main) dan dipakai bersama oleh
+   harto, andre, dan fitri. Akibatnya dealerName, heroHeadline, positioning,
+   tagline, testimoni, dan seo_base identik byte-per-byte di ketiga domain —
+   dan terbukti tayang begitu: ketiganya mengirim <title> yang sama. Tiga
+   halaman kembar dari satu bisnis membuat mesin pencari memilih satu sebagai
+   kanonik dan menenggelamkan dua lainnya.
+
+   Field di bawah ini karena itu diambil dari src/data/site.json di repo kalau
+   ada, baru jatuh ke Supabase kalau tidak. Jadi tiap folder klien bisa punya
+   identitas dan kata kunci sendiri lewat commit, tanpa perlu memecah tabel
+   dealer menjadi satu baris per domain, dan tanpa buka dashboard.
+
+   Isi site.json repo yang mau dikembalikan ke nilai Supabase: hapus kuncinya
+   dari site.json, lalu jalankan `npm run sync`.                             */
+const DIPEGANG_REPO = [
+  'brand',
+  'dealerName',
+  'salesCredentials',
+  'salesTitle',
+  'serviceAreas',
+  'tagline',
+  'subheadline',
+  'positioning',
+  'heroHeadline',
+  'testimoni',
+  'seo',
+];
+
 /* ---- dealer + sales_profile -> SiteConfig --------------------------------
    Urutan kunci sengaja dibuat sama dengan site-*.json lama supaya diff-nya
    enak dibaca saat migrasi. Nilai null/undefined dibuang agar field opsional
@@ -103,6 +132,11 @@ function toConfig(d, p, lokal) {
     social: p.social,
     storage: p.storage,
   };
+  /* Nilai repo menang untuk field identitas & kata kunci (lihat DIPEGANG_REPO). */
+  for (const k of DIPEGANG_REPO) {
+    if (lokal && lokal[k] !== undefined && lokal[k] !== null) out[k] = lokal[k];
+  }
+
   for (const k of ['geo', 'mapUrl', 'social', 'storage', 'heroHeadline', 'email']) {
     if (out[k] === null || out[k] === undefined) delete out[k];
   }

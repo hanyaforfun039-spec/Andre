@@ -12,15 +12,30 @@ import Button from '../components/Button.astro';
 import { site } from '../lib/site';
 import { linkPenawaran, linkTestDrive } from '../lib/whatsapp';
 import { getCarBySlug } from '../lib/cars';
+import { personSchema, breadcrumbSchema } from '../lib/schema';
 
 const featured = getCarBySlug(site.featuredSlug);
 const description =
   `${site.salesName}, ${site.salesTitle} di ${site.address.locality}. ` +
-  `Konsultasi, harga OTR, simulasi kredit & test drive JAECOO. ` +
+  `Konsultasi, harga OTR, simulasi kredit & test drive OMODA dan JAECOO. ` +
   `Melayani ${site.address.locality}, Solo & Jawa Tengah via WhatsApp.`;
-const seoTitle = `Tentang ${site.salesName} — Sales JAECOO ${site.address.locality}`;
+const seoTitle = `${site.salesName} — Sales Consultant OMODA JAECOO ${site.address.locality}`;
+
+/* Person + Breadcrumb. Halaman ini bercerita tentang orang tertentu tetapi
+   tidak pernah mengatakannya dalam data terstruktur, jadi mesin pencari hanya
+   melihat satu halaman "tentang" lagi. Person yang terhubung ke AutoDealer
+   lewat worksFor adalah satu-satunya entitas di situs ini yang tidak dimiliki
+   domain saudaranya. */
+const siteUrl = Astro.site ?? new URL('https://jaecoosemarangjawatengah.com');
+const aboutSchemas = [
+  { '@context': 'https://schema.org', ...personSchema(site, siteUrl.href) },
+  breadcrumbSchema([
+    { name: 'Beranda', url: new URL('/', siteUrl).href },
+    { name: `Tentang ${site.salesName}`, url: new URL('/tentang', siteUrl).href },
+  ]),
+];
 ---
-<BaseLayout title="Tentang Kami" seoTitle={seoTitle} description={description}>
+<BaseLayout title="Tentang Kami" seoTitle={seoTitle} description={description} jsonLd={aboutSchemas}>
   <Header slot="header" site={site} />
 
   <!-- Intro -->

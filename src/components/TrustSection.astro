@@ -31,18 +31,20 @@ const initials = site.salesName
         </dl>
       </aside>
 
-      <div class="testi">
-        <p class="eyebrow">Apa kata pelanggan</p>
-        <h2>Dipercaya pembeli di {site.address.region}</h2>
-        <div class="testi-grid">
-          {site.testimoni.map((t, i) => (
-            <figure class="testi-card" data-reveal data-reveal-delay={String((i % 3) + 1)}>
-              <blockquote>{t.teks}</blockquote>
-              <figcaption><strong>{t.nama}</strong> · {t.kota} — {t.mobil}</figcaption>
-            </figure>
-          ))}
+      {site.testimoni.length > 0 && (
+        <div class="testi">
+          <p class="eyebrow">Apa kata pelanggan</p>
+          <h2>Dipercaya pembeli di {site.address.region}</h2>
+          <div class="testi-grid">
+            {site.testimoni.map((t, i) => (
+              <figure class="testi-card" data-reveal data-reveal-delay={String((i % 3) + 1)}>
+                <blockquote>{t.teks}</blockquote>
+                <figcaption><strong>{t.nama}</strong> · {t.kota} — {t.mobil}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   </div>
 </section>
