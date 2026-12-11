@@ -38,11 +38,11 @@ const siteUrl = Astro.site ?? new URL('https://jaecoo-semarang.example');
 const homeFaq = [
   {
     q: 'Apakah OMODA dan JAECOO dijual di showroom yang sama di Semarang?',
-    a: `Ya. OMODA dan JAECOO berada di satu showroom di ${site.address.street}, ${kota}. Jadi OMODA 04 EV dan JAECOO J5 sampai J8 ARDIS bisa dilihat, dibandingkan, dan dites dalam satu kali kunjungan — tidak perlu ke dua tempat.`,
+    a: `Ya. OMODA dan JAECOO berada di satu showroom di ${site.address.street}, ${kota}. Jadi OMODA O4 EV dan JAECOO J5 sampai J8 ARDIS bisa dilihat, dibandingkan, dan dites dalam satu kali kunjungan — tidak perlu ke dua tempat.`,
   },
   {
-    q: 'Apa bedanya OMODA 04 dengan JAECOO J5?',
-    a: 'Keduanya SUV kompak, tetapi berbeda karakter: OMODA 04 berangkat dari desain dan tampilan yang lebih berani, sementara JAECOO J5 menonjolkan garis boxy dan kesan utilitarian. Perbandingan spesifikasi dan harga keduanya ada di halaman masing-masing di situs ini.',
+    q: 'Apa bedanya OMODA O4 dengan JAECOO J5?',
+    a: 'Keduanya SUV kompak, tetapi berbeda karakter: OMODA O4 berangkat dari desain dan tampilan yang lebih berani, sementara JAECOO J5 menonjolkan garis boxy dan kesan utilitarian. Perbandingan spesifikasi dan harga keduanya ada di halaman masing-masing di situs ini.',
   },
   {
     q: 'Model OMODA dan JAECOO apa saja yang tersedia?',
@@ -78,13 +78,13 @@ const homeSchemas = [
 /* Deskripsi khas domain ini: dua merek berdampingan. Versi sebelumnya sama
    persis dengan Harto dan Fitri. */
 const homeDescription =
-  `Dealer OMODA JAECOO ${kota}: OMODA 04 EV dan JAECOO J5, J7 SHS, J8 ARDIS, ` +
+  `Dealer OMODA JAECOO ${kota}: OMODA O4 EV dan JAECOO J5, J7 SHS, J8 ARDIS, ` +
   `J8 SHS ARDIS di satu showroom Madukoro. Harga OTR Jawa Tengah, simulasi ` +
   `kredit, tukar tambah & test drive — dibantu ${site.salesName} langsung.`;
 ---
 <BaseLayout
   title="Beranda"
-  seoTitle="Dealer OMODA JAECOO Semarang — OMODA 04 EV & JAECOO J5-J8 | Harga OTR Jawa Tengah"
+  seoTitle="Dealer OMODA JAECOO Semarang — OMODA O4 EV & JAECOO J5-J8 | Harga OTR Jawa Tengah"
   description={homeDescription}
   jsonLd={homeSchemas}
 
@@ -112,7 +112,7 @@ const homeDescription =
         {site.dealerName} melayani pembelian, tukar tambah, dan test drive <strong>OMODA</strong> dan
         <strong>JAECOO</strong> untuk {kota} Kota, Ungaran, Salatiga, Kendal, Demak, hingga
         Solo (Surakarta) dan kota-kota lain di Jawa Tengah. Dua merek itu berada di satu
-        showroom Madukoro, jadi OMODA 04 EV dan JAECOO J5 sampai J8 ARDIS bisa
+        showroom Madukoro, jadi OMODA O4 EV dan JAECOO J5 sampai J8 ARDIS bisa
         dibandingkan dalam sekali kunjungan.
         Lihat <a href="/#lineup">lineup lengkap dan harga OTR</a> tiap model — konsultasi, kredit,
         dan serah terima lintas kota dibantu {site.salesName} via WhatsApp.
